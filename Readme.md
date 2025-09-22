@@ -1,21 +1,22 @@
 # Blossom Interview Project
 
-Proyecto de ejemplo de Spring Boot para gestión de usuarios, productos y órdenes con seguridad JWT.
+Sample Spring Boot project for managing users, products, and orders with JWT security.
+
 
 ---
 
-## Requisitos
+## Requirements
 
 - Java 17+
 - Maven 3.8+
-- Base de datos (H2, MySQL, PostgreSQL, según configuración)
-- Postman o navegador para probar endpoints
+- Base de datos (H2, MySQL, PostgreSQL ir production)
+- Postman or browser endpoints
 
 ---
 
-## Configuración
+## Configuration
 
-1. Clonar el repositorio:
+1. Clone repository:
 
 ```bash
 git clone git@github.com:EstebenGuio/e-commerce.git
