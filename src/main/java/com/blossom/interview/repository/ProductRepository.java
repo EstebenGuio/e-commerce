@@ -12,6 +12,16 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
+    /**
+     * Search products filtering by several fields
+     *
+     * @param name
+     * @param category
+     * @param minPrice
+     * @param maxPrice
+     * @param pageable
+     * @return
+     */
     @Query("SELECT p FROM Product p " +
             "WHERE (:name IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%'))) " +
             "AND (:category IS NULL OR p.category = :category) " +
@@ -19,6 +29,11 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "AND (:maxPrice IS NULL OR p.price <= :maxPrice)")
     Page<Product> searchProducts(String name, String category, Double minPrice, Double maxPrice, Pageable pageable);
 
+    /**
+     * Find the bestsellers
+     *
+     * @return
+     */
     @Query("SELECT p, COUNT(o) AS totalOrders " +
             "FROM Order o JOIN o.products p " +
             "GROUP BY p " +
