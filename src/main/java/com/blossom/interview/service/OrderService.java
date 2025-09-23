@@ -49,7 +49,7 @@ public class OrderService {
 
         Order savedOrder = orderRepository.save(order);
 
-        SimulatedPayment payment = (SimulatedPayment) SimulatedPayment.builder()
+        SimulatedPayment payment = SimulatedPayment.builder()
                 .order(savedOrder)
                 .amount(BigDecimal.valueOf(savedOrder.getTotal()))
                 .createdAt(LocalDateTime.now())
