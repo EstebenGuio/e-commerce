@@ -12,10 +12,10 @@ import java.util.Date;
 public class JwtTokenProvider {
 
     @Value("${jwt.secret}")
-    private String secretKey;
+    protected String secretKey;
 
     @Value("${jwt.expiration}")
-    private long validityInMilliseconds;
+    protected long validityInMilliseconds;
 
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(secretKey.getBytes());
