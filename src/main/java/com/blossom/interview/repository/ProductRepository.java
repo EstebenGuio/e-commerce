@@ -39,4 +39,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "GROUP BY p " +
             "ORDER BY totalOrders DESC")
     List<Object[]> findBestSellingProducts();
+
+    Page<Product> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
 }
