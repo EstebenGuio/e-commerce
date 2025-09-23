@@ -75,15 +75,16 @@ public class UserService {
     public List<UserDTO> getTopUsersByOrders() {
         return orderRepository.findUsersWithMostOrders().stream()
                 .map(obj -> {
-                    String username = (String) obj[0];
+                    User user = (User) obj[0];
                     Long totalOrders = (Long) obj[1];
-                    User user = userRepository.findByUsername(username).orElse(null);
-                    if (user == null) return null;
-                    UserDTO dto = toDTO(user);
-                    dto.setTotalOrders(totalOrders.intValue());
-                    return dto;
+                    return UserDTO.builder()
+                            .id(user.getId())
+                            .username(user.getUsername())
+                            .email(user.getEmail())
+                            .role(user.getRole())
+                            .totalOrders(totalOrders.intValue())
+                            .build();
                 })
-                .filter(dto -> dto != null)
                 .collect(Collectors.toList());
     }
 }
